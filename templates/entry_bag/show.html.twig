@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Réception</h1>
+    </div>
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Lot Entrée N° {{ entry_bag.id }}</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Code lot</th>
+                                    <td>{{ entry_bag.lotCode }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Compte</th>
+                                    <td>{{ entry_bag.account }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Expéditeur</th>
+                                    <td>{{ entry_bag.sendor }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Déposant</th>
+                                    <td>{{ entry_bag.depositor }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Numéro de lot</th>
+                                    <td>{{ entry_bag.lotNumber }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Date de réception</th>
+                                    <td>{{ entry_bag.receiptDate ? entry_bag.receiptDate|date('d-M-Y H:m:s') : '' }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Valeur</th>
+                                    <td>{{ entry_bag.value ? 'Oui' : 'Non' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <hr>
+                    <p class="text-lg mb-0">Liste des <code id="codeCount">{{ parcels|length }}</code> pièces : </p>
+
+                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Déstination</th>
+                                <th>Date scan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for parcel in parcels %}
+                                <tr>
+                                    <td>{{ parcel.parcelBarCode }}</td>
+                                    <td>{{ parcel.recipient }}</td>
+                                    <td>{{ parcel.scanDate|date('d-m-Y H:i:s') }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <a href="{{ path('reception') }}" class="btn btn-primary btn-icon-split" id="newEntryBtn">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        <span class="text">Ajouter une nouvelle réception</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <!-- Content Column Parcel -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">BORDEREAU DE RECEPTION</h6>
+                </div>
+                <div class="card-body">
+                    <iframe src="{{ path('pdf_view', {'filename': entry_bag.receiptDocument }) }}" width="100%" height="600px"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

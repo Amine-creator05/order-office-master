@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Traitement</h1>
+    </div>
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Commencer le traitement : préparation des sacs de sortie</h6>
+                </div>
+                <div class="card-body">
+                    <p>Veuillez sélectionner une déstination</p>
+                    <div class="mb-4"></div>
+
+                    <label class="form-label required" for="destination">Déstination</label>
+                    <input type="text" class="form-control" id="destinationInput">
+                    <div class="mb-2"></div>
+                    <select id="destination" class="form-control"></select>
+                    <div class="mb-4"></div>
+                    <button class="btn btn-warning btn-icon-split" id="btnSearchByDestination">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-magnifying-glass"></i>
+                        </span>
+                        <span class="text">Chercher par déstination</span>
+                    </button>
+
+                    <hr>
+                    <p>Ou scanner un Sac</p>
+                    <div class="mb-4"></div>
+
+                    <label class="form-label required" for="inputCode">Code</label>
+                    <input type="text" class="form-control" id="inputCode">
+                    <div class="mb-4"></div>
+                    <button class="btn btn-warning btn-icon-split" id="btnSearchBySacCode">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-magnifying-glass"></i>
+                        </span>
+                        <span class="text">Chercher par Code</span>
+                    </button>
+
+                    <div class="mb-4"></div>
+                    <h5 id="parcelErrorMessage"></h5>
+
+                </div>
+            </div>
+        </div>
+        
+        <div id="sacsDisplay" class="col-lg-6 mb-4" style="display: none;">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Pièces à traiter</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <p>Le total des pièces : <code id="codeCount">0</code></p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Déstination</th>
+                                        <th>Date scan</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <button class="btn btn-success btn-icon-split" id="saveExitBag">
+                                <span class="icon text-white-50">
+                                    <i class="fas fa-print"></i>
+                                </span>
+                                <span class="text">Enregistrer et Imprimer l'étiquette</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('process') }}
+{% endblock %}

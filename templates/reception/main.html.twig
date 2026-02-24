@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Nouvelle Réception</h1>
+    </div>
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Ajout des Sacs</h6>
+                </div>
+                <div class="card-body">
+                    {{ include('entry_bag/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+        <!-- Content Column Parcel -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Pièces scannées</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <p>Le total des insertions : <code id="codeCount">0</code></p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Déstination</th>
+                                        <th>Date scan</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <input type="text" class="form-control" id="inputCode">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <button class="btn btn-danger btn-icon-split" id="deleteBtn">
+                                <span class="icon text-white-50">
+                                    <i class="fas fa-trash"></i>
+                                </span>
+                                <span class="text">Supprimer les pièces sélectionnées</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Include the modal for an empty input error #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'emptyInputModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'Le champ de saisie ne peut pas être vide.'
+    } %}
+
+    {# Include the modal for a duplicate input error #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'duplicateInputModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'Cette valeur existe déjà.'
+    } %}    
+    
+    {# Include the modal for invalid input format #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'invalidFormatModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'le code-barres sélectionné n\'est pas valide.'
+    } %}
+
+    {# Include the modal for invalid input format #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'ErrordifferentSendorCodeModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'l\'expéditeur ne correspond à celui déjà scanné.'
+    } %}
+
+    {# Include the modal for invalid input format #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'ErrordifferentLotNumberModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'le numéro de lot ne correspond à celui déjà scanné.'
+    } %}
+
+    {# Include the modal for invalid input format #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'ErrorInvalidDestinationModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'la déstination renseigné n\'est pas valide.'
+    } %}
+
+    {# Include the modal for a request delete with no selected rows #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'deleteNoSelectedRowsModal',
+    'title': 'Erreur',
+    'text_type' : 'warning',
+    'body': 'Veuillez sélectionner au moins une ligne à supprimer.'
+    } %}
+
+    {# Include the modal for a deleting selected rows #}
+    {% include 'components/delete_modal.html.twig' with {
+    'modal_id': 'deleteConfirmationModal',
+    'title': 'Confirmation de suppression',
+    'text_type' : 'warning',
+    'body': 'Êtes-vous sûr de vouloir supprimer les lignes sélectionnées ?'
+    } %}
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('reception') }}
+{% endblock %}

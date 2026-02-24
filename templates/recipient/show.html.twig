@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Administration des destinataires</h1>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Numéro destination : {{ recipient.id }}</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Code destination</th>
+                                    <td>{{ recipient.recipientCode }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Nom</th>
+                                    <td>{{ recipient.recipientName }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Adresse</th>
+                                    <td>{{ recipient.recipientAddress }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Numéro de téléphone</th>
+                                    <td>{{ recipient.recipientPhoneNumber }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Email</th>
+                                    <td>{{ recipient.recipientEmail }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Ville</th>
+                                    <td>{{ recipient.city }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-4">
+                            <a href="{{ path('app_recipient_edit', {'id': recipient.id}) }}" class="btn btn-warning mr-2"><i class="fa-solid fa-pen"></i> Modifier</a>
+                        </div>
+                        <div class="mt-4">
+                            {{ include('recipient/_delete_form.html.twig') }}
+                        </div>
+                        <div class="mt-4">
+                            <a href="{{ path('app_recipient_index') }}" class="btn btn-primary mr-2"><i class="fa-solid fa-arrow-left"></i> Retour à la liste</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

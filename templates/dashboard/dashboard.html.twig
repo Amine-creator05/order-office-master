@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+{% block content_header %}
+<div class="col-sm-6">
+    <h1>{{"menu.dashboard"|trans }}</h1>
+</div>
+{% endblock %} 
+{% block content_list %}
+    <div id="page-wrapper">
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="page-header"></h1>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                </div>
+                <div class="card-body p-0">
+                    
+                </div>
+            </div>
+        </div>
+        <br>
+        <hr>
+    </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+    
+<body class="bg-gradient-secondary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-lg-12 col-md-9">
+                <div class="card o-hidden border-0 shadow-lg my-5">
+                    <div class="card-body p-0">
+                        <!-- Nested Row within Card Body -->
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="p-5">
+                                    <div class="text-center">
+                                        <h1 class="h4 text-gray-900 mb-4">Application BO Barid Media</h1>
+                                    </div>
+                                    <form method="post">
+                                        {% if error %}
+                                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                                        {% endif %}
+
+                                        {% if app.user %}
+                                            <div class="mb-3">
+                                                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Logout</a>
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="form-group">
+                                            <input value="{{ last_username }}" name="login" id="login" class="form-control form-control-user" autocomplete="login" placeholder="Login" required autofocus>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="password" name="_password" id="password" class="form-control form-control-user" autocomplete="current-password" placeholder="Mot de passe" required>
+                                        </div>
+
+
+                                        <input type="hidden" name="_csrf_token"value="{{ csrf_token('authenticate') }}">
+
+                                        <button class="btn btn-primary btn-user btn-block" type="submit">
+                                            Login
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+{% endblock %}

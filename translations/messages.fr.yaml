@@ -1,0 +1,8 @@
+logout: 'Se déconnecter'
+
+
+menu:
+    dashboard: Tablea de bord
+    reception: Réception
+    expedition: Expedition
+    search: Recherche

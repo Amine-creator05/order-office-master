@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Expédition</h1>
+    </div>
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Lot Expedition N° {{ expedition_bag.id }}</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Code lot</th>
+                                    <td>{{ expedition_bag.expeditionCode }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Date d'expédition</th>
+                                    <td>{{ expedition_bag.createdAt ? expedition_bag.createdAt|date('d-M-Y H:m:s') : '' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <hr>
+                    <p class="text-lg mb-0">Liste des <code id="codeCount">{{ exitBags|length }}</code> sacs : </p>
+                    <div class="mb-3"></div>
+                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Déstination</th>
+                                <th>Date scan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for exitBag in exitBags %}
+                                <tr>
+                                    <td>{{ exitBag.lotCode }}</td>
+                                    <td>{{ exitBag.destination }}</td>
+                                    <td>{{ exitBag.createdAt|date('d-m-Y H:i:s') }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <a href="{{ path('expedition') }}" class="btn btn-primary btn-icon-split" id="newEntryBtn">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        <span class="text">Démarrer une nouvelle expédition</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <!-- Content Column Parcel -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">BORDEREAU D’EXPEDITION</h6>
+                </div>
+                <div class="card-body">
+                    <iframe src="{{ path('pdf_view', {'filename': expedition_bag.expeditionDocument }) }}" width="100%" height="600px"></iframe>
+                    <div class="mb-4"></div>
+                    <iframe src="{{ path('pdf_view', {'filename': expedition_bag.expeditionDepositDocument }) }}" width="100%" height="600px"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

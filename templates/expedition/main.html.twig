@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Expédition</h1>
+    </div>
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Commencer l'expédition : préparation des sacs de d'expédition</h6>
+                </div>
+                <div class="card-body">
+                    <h6 class="text-warning">Il reste <code>{{ numberOfExitBagsToExpediate }}</code> sacs à expédier.</h6>
+                    <div class="mb-4"></div>
+                    <hr>
+
+                    <label class="form-label required" for="inputCode">Veuilez scanner le Code de sortie</label>
+                    <input type="text" class="form-control" id="inputCode">
+
+                    <div class="mb-4"></div>
+                    <h6 id="parcelErrorMessage" class="text-danger" style="display: none;">Vous avez atteint le nombre maximum <code>{{ maxExpeditionNbrBags }}</code> de sacs à expédier.</h6>
+                </div>
+                    
+            </div>
+        </div>
+        <div id="maxExpeditionNbrBags" style="display: none;">{{ maxExpeditionNbrBags }}</div>
+        <div id="sacsDisplay" class="col-lg-6 mb-4" style="display: none;">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Sacs à expédier</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <p>Le total des Sacs de sortie : <code id="codeCount">0</code></p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Déstination</th>
+                                        <th>Date traitement</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <button class="btn btn-success btn-icon-split" id="saveExpeditionBag">
+                                <span class="icon text-white-50">
+                                    <i class="fas fa-print"></i>
+                                </span>
+                                <span class="text">Enregistrer et Imprimer le bordereau d'expédition</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <button class="btn btn-danger btn-icon-split" id="deleteBtn">
+                                <span class="icon text-white-50">
+                                    <i class="fas fa-trash"></i>
+                                </span>
+                                <span class="text">Supprimer les sacs sélectionnés</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Include the modal for an empty input error #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'emptyInputModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'Le champ de saisie ne peut pas être vide.'
+    } %}
+
+    {# Include the modal for invalid input format #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'invalidFormatModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'le code-barres sélectionné n\'est pas valide.'
+    } %}
+
+    {# Include the modal for a duplicate input error #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'duplicateInputModal',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'Cette valeur existe déjà.'
+    } %}     
+    
+    {# Include the modal for a duplicate input error #}
+    {% include 'components/error_modal.html.twig' with {
+    'modal_id': 'ErrorExitBagCode',
+    'title': 'Erreur de saisie',
+    'text_type' : 'danger',
+    'body': 'Aucun sac de sortie trouvé avec le code scanné.'
+    } %} 
+
+    {# Include the modal for a deleting selected rows #}
+    {% include 'components/delete_modal.html.twig' with {
+    'modal_id': 'deleteConfirmationModal',
+    'title': 'Confirmation de suppression',
+    'text_type' : 'warning',
+    'body': 'Êtes-vous sûr de vouloir supprimer les lignes sélectionnées ?'
+    } %}
+    
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('expedition') }}
+{% endblock %}

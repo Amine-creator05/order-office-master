@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Administration des déstinations</h1>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Liste des déstinations</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Code déstinsation</th>
+                                    <th>Nom</th>
+                                    <th>Adresse</th>
+                                    <th>Numéro de téléphone</th>
+                                    <th>Email</th>
+                                    <th>Ville</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for recipient in recipients %}
+                                    <tr>
+                                        <td>{{ recipient.id }}</td>
+                                        <td>{{ recipient.recipientCode }}</td>
+                                        <td>{{ recipient.recipientName }}</td>
+                                        <td>{{ recipient.recipientAddress }}</td>
+                                        <td>{{ recipient.recipientPhoneNumber }}</td>
+                                        <td>{{ recipient.recipientEmail }}</td>
+                                        <td>{{ recipient.city }}</td>
+                                        <td>
+                                            <a href="{{ path('app_recipient_show', {'id': recipient.id}) }}" class="btn btn-primary"><i class="fa-solid fa-eye"></i></a>
+                                            <div class="mb-2"></div>
+                                            <a href="{{ path('app_recipient_edit', {'id': recipient.id}) }}" class="btn btn-warning"><i class="fa-solid fa-pen"></i></a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="8">Aucun déposant trouvé</td>
+                                    </tr>
+                                {% endfor %}
+                        </table>
+                        <a href="{{ path('app_recipient_new') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Ajouter une déstination</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

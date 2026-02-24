@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Liste des réceptions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTableBags" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Code lot</th>
+                                    <th>Déstination</th>
+                                    <th>Date de traitement</th>
+                                    <th>actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for exit_bag in exit_bags %}
+                                <tr>
+                                    <td>{{ exit_bag.id }}</td>
+                                    <td>{{ exit_bag.lotCode }}</td>
+                                    <td>{{ exit_bag.destination }}</td>
+                                    <td>{{ exit_bag.createdAt ? exit_bag.createdAt|date('d-M-Y H:m:s') : '' }}</td>
+                                    <td>
+                                        <a href="{{ path('app_exit_bag_show', {'id': exit_bag.id}) }}" class="btn btn-primary"><i class="fa-solid fa-eye"></i></a>
+                                        <div class="mb-2"></div>
+                                        <a href="{{ path('pdf_view', {'filename': exit_bag.destinationDocument }) }}" class="btn btn-success" target="_blank"><i class="fa-solid fa-download"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-2"></div>
+                    <a href="{{ path('process') }}" class="btn btn-primary btn-icon-split" id="newEntryBtn">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        <span class="text">Démarrer un nouveau traitement</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('reception-index') }}
+{% endblock %}

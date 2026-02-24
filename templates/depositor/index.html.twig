@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Administration des déposants</h1>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Liste des déposants</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Numéro de téléphone</th>
+                                    <th>Email</th>
+                                    <th>Adresse</th>
+                                    <th>Code</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for depositor in depositors %}
+                                    <tr>
+                                        <td>{{ depositor.id }}</td>
+                                        <td>{{ depositor.depositorName }}</td>
+                                        <td>{{ depositor.depositorPhoneNumber }}</td>
+                                        <td>{{ depositor.depositorEmail }}</td>
+                                        <td>{{ depositor.depositorAddress }}</td>
+                                        <td>{{ depositor.depositorCode }}</td>
+                                        <td>
+                                            <a href="{{ path('app_depositor_show', {'id': depositor.id}) }}" class="btn btn-primary"><i class="fa-solid fa-eye"></i></a>
+                                            <div class="mb-2"></div>
+                                            <a href="{{ path('app_depositor_edit', {'id': depositor.id}) }}" class="btn btn-warning"><i class="fa-solid fa-pen"></i></a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7">Aucun déposant trouvé</td>
+                                    </tr>
+                                {% endfor %}
+                        </table>
+                        <a href="{{ path('app_depositor_new') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Ajouter un déposant</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

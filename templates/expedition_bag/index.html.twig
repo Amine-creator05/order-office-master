@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Liste des expéditions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTableBags" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Code lot</th>
+                                    <th>Date d'expédition</th>
+                                    <th>actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for expedition_bag in expedition_bags %}
+                                <tr>
+                                    <td>{{ expedition_bag.id }}</td>
+                                    <td>{{ expedition_bag.expeditionCode }}</td>
+                                    <td>{{ expedition_bag.createdAt ? expedition_bag.createdAt|date('d-M-Y H:m:s') : '' }}</td>
+                                    <td>
+                                        <a href="{{ path('app_expedition_bag_show', {'id': expedition_bag.id}) }}" class="btn btn-primary"><i class="fa-solid fa-eye"></i></a>
+                                        <div class="mb-2"></div>
+                                        <a href="{{ path('pdf_view', {'filename': expedition_bag.expeditionDocument }) }}" class="btn btn-success" target="_blank"><i class="fa-solid fa-download"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-2"></div>
+                    <a href="{{ path('expedition') }}" class="btn btn-primary btn-icon-split" id="newEntryBtn">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        <span class="text">Démarrer une nouvelle expedition</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('reception-index') }}
+{% endblock %}

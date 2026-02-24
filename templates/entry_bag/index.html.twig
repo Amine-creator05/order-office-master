@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block pagecontent %}
+
+    <div class="row">
+        <!-- Content Column Bags -->
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Liste des réceptions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="dataTableBags" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Code lot</th>
+                                    <th>Compte</th>
+                                    <th>Expéditeur</th>
+                                    <th>Déposant</th>
+                                    <th>Numéro de lot</th>
+                                    <th>Date de réception</th>
+                                    <th>Valeur</th>
+                                    <th>actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for entry_bag in entry_bags %}
+                                <tr>
+                                    <td>{{ entry_bag.id }}</td>
+                                    <td>{{ entry_bag.lotCode }}</td>
+                                    <td>{{ entry_bag.account }}</td>
+                                    <td>{{ entry_bag.sendor }}</td>
+                                    <td>{{ entry_bag.depositor }}</td>
+                                    <td>{{ entry_bag.lotNumber }}</td>
+                                    <td>{{ entry_bag.receiptDate ? entry_bag.receiptDate|date('d-M-Y H:m:s') : '' }}</td>
+                                    <td>{{ entry_bag.value ? 'Oui' : 'Non' }}</td>
+                                    <td>
+                                        <a href="{{ path('app_entry_bag_show', {'id': entry_bag.id}) }}" class="btn btn-primary"><i class="fa-solid fa-eye"></i></a>
+                                        <div class="mb-2"></div>
+                                        <a href="{{ path('pdf_view', {'filename': entry_bag.receiptDocument }) }}" class="btn btn-success" target="_blank"><i class="fa-solid fa-download"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-2"></div>
+                    <a href="{{ path('reception') }}" class="btn btn-primary btn-icon-split" id="newEntryBtn">
+                        <span class="icon text-white-50">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        <span class="text">Ajouter une nouvelle réception</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('reception-index') }}
+{% endblock %}

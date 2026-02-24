@@ -1,0 +1,43 @@
+{{ form_start(form, {'attr': {'id': 'entryBagForm'}}) }}
+    <div class="row mb-3">
+        <div class="col">
+            {{ form_row(form.account)}}
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            {{ form_row(form.sendor)}}
+        </div>
+        <div class="col">
+            {{ form_row(form.depositor)}}
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            {{ form_row(form.lotNumber)}}
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            {{ form_row(form.receiptDate)}}
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <div class="custom-control custom-checkbox">
+                 {{ form_widget(form.value)}}
+                 {{ form_label(form.value)}}
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <button type="submit" class="btn btn-success btn-icon-split" id="submitBtn">
+                <span class="icon text-white-50">
+                    <i class="fas fa-print"></i>
+                </span>
+                <span class="text">Enregistrer et Imprimer le bordereau</span>
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}
